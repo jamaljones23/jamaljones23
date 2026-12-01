@@ -1,16 +1,16 @@
-# Day 4 — Investigating Cisco Logs and Correcting System Time ✅
+# Day 4 — Cisco Log Timestamps and Windows Connectivity ✅
 
 **Project:** Cybersecurity Home Lab (15-day journal)  
-**Focus:** Cisco syslog analysis, timestamp reliability, and clock correction  
-**Status:** Console-only mission completed; Ethernet ping test deferred
+**Focus:** Cisco syslog, clock correction, and IP connectivity  
+**Status:** Console investigation and Windows connectivity follow-up completed
 
 ## Mission objective
 
 Inspect the Catalyst 3750G's logging status and buffered events, investigate unreliable timestamps, correct the switch clock through the console, and verify that Cisco IOS recorded the change.
 
-## Lab constraint
+## November 10 — Console investigation
 
-I currently have the Cisco USB console cable but not a USB-to-Ethernet adapter. The planned MacBook-to-lab ping test remains pending. I used the console connection to complete a useful security-log investigation without changing the lab's Ethernet configuration.
+I had a Cisco USB console cable and deferred the MacBook Ethernet test while waiting for an adapter. I used the console to investigate the switch logs. On November 30, I tested Ethernet connectivity using a Windows PC.
 
 ## Commands used
 
@@ -66,6 +66,21 @@ Public copies hide the Mac username and serial-device path while preserving the 
 ![Clock correction and verification](../evidence/day4-05-clock-correction.jpg)
 
 ![Recorded CLOCKUPDATE event](../evidence/day4-06-clockupdate-event.jpg)
+
+## November 30 — Windows connectivity follow-up
+
+Windows initially assigned itself a link-local address when it received no DHCP lease. I set a static address for the lab Ethernet adapter and configured the switch’s VLAN 1 management interface. `show ip interface brief` showed `Vlan1` with both status and protocol `up`. To test traffic back to the PC, I enabled an inbound Windows Firewall rule for ICMP echo requests.
+
+| Ping source | Destination | Result |
+| --- | --- | --- |
+| Windows PC | Cisco router | 4 of 4 replies |
+| Windows PC | Catalyst switch | 4 of 4 replies |
+| Catalyst switch | Cisco router | 100% replies |
+| Catalyst switch | Windows PC | 5 of 5 replies (1 ms minimum, 4 ms average, 9 ms maximum) |
+
+Day 3 showed that the router and switch could discover each other. These pings added a separate check. Each listed destination received an IP packet and sent a reply. Starting a ping from the switch also tested whether Windows would answer an incoming request.
+
+I ran `copy running-config startup-config`. IOS displayed `[OK]` and reported `0 bytes copied`. Whether the configuration survives a reboot remains unverified.
 
 ## Next — Day 5
 

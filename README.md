@@ -28,13 +28,15 @@ More videos and project documentation will be added as I progress.
 
 ## Latest Homelab Update
 
-### Day 4 of 15 — Cisco log investigation and timestamp correction
+### Cisco home lab journal — Days 2–4
 
-I inspected the Catalyst 3750G's logging status and event history, identified repeated link-state events on `Gi2/0/2`, and discovered that the switch clock still reported 1993 with no synchronized time source.
+| Journal | What I verified |
+| --- | --- |
+| [Day 2 — Switch inspection](projects/cisco-cybersecurity-home-lab/journal/day-02.md) | I checked stack membership, found two active gigabit ports, and recorded which interfaces belonged to VLAN 1. |
+| [Day 3 — Router-to-switch link](projects/cisco-cybersecurity-home-lab/journal/day-03.md) | I used CDP on both devices to map the uplink and verified 1 Gbps full duplex with zero input, CRC, or output errors on the switch port. |
+| [Day 4 — Log investigation and Windows ping tests](projects/cisco-cybersecurity-home-lab/journal/day-04.md) | I corrected the switch clock and verified the change in its logs. In a follow-up, all four ping tests between the Windows PC, switch, and router passed. |
 
-I manually corrected the clock to November 10, 2026, verified the new time, and confirmed that Cisco IOS recorded a `%SYS-6-CLOCKUPDATE` event. This exercise connected basic network troubleshooting with the timestamp discipline needed for SIEM investigations.
-
-[View the 15-day project](projects/cisco-cybersecurity-home-lab/README.md) · [Read my Day 4 lab journal](projects/cisco-cybersecurity-home-lab/journal/day-04.md)
+[View the 15-day home lab project](projects/cisco-cybersecurity-home-lab/README.md)
 
 ### Earlier lab — Switch, LAN, speed, and duplex configuration
 

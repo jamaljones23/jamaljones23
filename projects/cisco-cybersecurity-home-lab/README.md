@@ -7,7 +7,7 @@ I'm documenting the process of building a small, isolated cybersecurity home lab
 
 > **Scope:** This is a learning environment, not a production network. The Cisco 1921 and Catalyst 3750G are legacy, out-of-support devices and will be kept behind the existing home network perimeter.
 
-## ✅ Day 4 — Cisco log investigation and clock correction
+## ✅ Day 4 — Cisco log investigation and Windows connectivity
 
 I used the console connection to inspect the Catalyst 3750G's logging status and event history. The logs showed repeated link-state changes on `Gi2/0/2` and timestamps from 1993. `show clock detail` confirmed that the switch had no synchronized time source.
 
@@ -20,7 +20,8 @@ I used the MacBook's current UTC time to set the switch clock manually, then ver
 | Original clock | March 1993; no time source |
 | Corrected clock | November 10, 2026; user configured |
 | Verification | `%SYS-6-CLOCKUPDATE` recorded |
-| MacBook ping test | Pending until a USB-to-Ethernet adapter is available |
+| November 30 Windows follow-up | Windows reached the router and switch. The switch reached the router and Windows. All four ping tests returned 100% replies. |
+| Switch configuration | The save command returned `[OK]` and reported `0 bytes copied`. Reload persistence is unverified. |
 
 **Key lesson:** Reliable timestamps are essential for correlating events across network devices and a SIEM. Manual clock setting helps, but NTP is needed for ongoing synchronization.
 
@@ -31,7 +32,7 @@ I used the MacBook's current UTC time to set the switch clock manually, then ver
 - [Day 1 — Console access and baseline checks](journal/day-01.md)
 - [Day 2 — Switch stack, port, and VLAN inspection](journal/day-02.md)
 - [Day 3 — Router-to-switch connectivity and interface diagnostics](journal/day-03.md)
-- [Day 4 — Cisco log analysis and clock correction](journal/day-04.md)
+- [Day 4 — Cisco log timestamps and Windows ping tests](journal/day-04.md)
 
 ## 🗓️ The next milestones
 
@@ -40,9 +41,9 @@ I used the MacBook's current UTC time to set the switch clock manually, then ver
 | 1 | Connect to both Cisco devices and record the baseline | ✅ Completed |
 | 2 | Inspect the Catalyst switch stack, port status, and VLANs | ✅ Completed |
 | 3 | Verify the router-to-switch link with CDP and interface diagnostics | ✅ Completed |
-| 4 | Investigate Cisco logs and correct unreliable timestamps | ✅ Completed |
+| 4 | Correct switch timestamps and verify isolated LAN connectivity with Windows | ✅ Completed |
 | 5 | Compare router and switch logging; plan NTP and centralized collection | ⬜ Next |
-| 6 | Complete isolated IP connectivity testing when the Ethernet adapter is available | ⬜ Planned |
+| 6 | Test isolated IP connectivity | Windows checks completed in the Day 4 follow-up. MacBook Ethernet test pending. |
 | 7–11 | Build a syslog collector and SIEM; generate and investigate test events | ⬜ Planned |
 | 12–14 | Build Windows Server/Active Directory and inspect security events | ⬜ Planned |
 | 15 | Publish a documented incident investigation and lab walkthrough | ⬜ Planned |
