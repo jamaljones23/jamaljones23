@@ -28,13 +28,14 @@ More videos and project documentation will be added as I progress.
 
 ## Latest Homelab Update
 
-### Cisco home lab journal — Days 2–4
+### Cisco home lab journal — Days 2–5
 
 | Journal | What I verified |
 | --- | --- |
 | [Day 2 — Switch inspection](projects/cisco-cybersecurity-home-lab/journal/day-02.md) | I checked stack membership, found two active gigabit ports, and recorded which interfaces belonged to VLAN 1. |
 | [Day 3 — Router-to-switch link](projects/cisco-cybersecurity-home-lab/journal/day-03.md) | I used CDP on both devices to map the uplink and verified 1 Gbps full duplex with zero input, CRC, or output errors on the switch port. |
 | [Day 4 — Log investigation and Windows ping tests](projects/cisco-cybersecurity-home-lab/journal/day-04.md) | I corrected the switch clock and verified the change in its logs. In a follow-up, all four ping tests between the Windows PC, switch, and router passed. |
+| [Day 5 — VLAN 20 and access-port setup](projects/cisco-cybersecurity-home-lab/journal/day-05.md) | I created `SECURITY_LAB` and verified that `Gi2/0/3` was assigned to VLAN 20 in static access mode. The port had no endpoint for a traffic test. |
 
 [View the 15-day home lab project](projects/cisco-cybersecurity-home-lab/README.md)
 
@@ -48,7 +49,7 @@ I configured my physical Cisco switch and LAN connections, then practiced checki
 
 | Project | Skills demonstrated | Status |
 | --- | --- | --- |
-| [Cisco cybersecurity home lab](projects/cisco-cybersecurity-home-lab/README.md) | Cisco IOS, syslog analysis, event timestamps, network documentation | Day 4 of 15 completed |
+| [Cisco cybersecurity home lab](projects/cisco-cybersecurity-home-lab/README.md) | Cisco IOS, syslog analysis, event timestamps, network documentation | Day 5 of 15 completed |
 | [Service desk incident triage — Datacom simulation](projects/datacom-service-desk/README.md) | Ticket categorization, impact and urgency assessment, escalation, outage communication | Completed simulation · September 2026 |
 | [Networking and security fundamentals — NexGenT training](projects/networking-security-training/README.md) | TCP/IP, DNS, routing and switching fundamentals, access control, Windows and Kali Linux labs | Completed guided training · Summary included |
 | [Memory forensics — Volatility troubleshooting](projects/volatility-troubleshooting/README.md) | Reading tool errors, questioning file formats, documenting evidence and next checks | Troubleshooting notes · Issue unresolved |

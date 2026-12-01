@@ -1,11 +1,17 @@
 # 🔐 Cybersecurity Home Lab — 15-Day Build
 
-**Status:** ✅ Days 1–4 complete · ⬜ Day 5 next  
+**Status:** ✅ Days 1–5 complete · ⬜ Day 6 next  
 **Focus:** Networking fundamentals → SIEM log monitoring → Windows Server & Active Directory
 
 I'm documenting the process of building a small, isolated cybersecurity home lab using real Cisco hardware. The goal is to learn how devices communicate, collect and investigate security logs, and practice basic identity and access management.
 
 > **Scope:** This is a learning environment, not a production network. The Cisco 1921 and Catalyst 3750G are legacy, out-of-support devices and will be kept behind the existing home network perimeter.
+
+## ✅ Day 5 — VLAN 20 and access-port setup
+
+I created `SECURITY_LAB` on the Catalyst 3750G and assigned the unused `Gi2/0/3` port to VLAN 20. I checked the VLAN table and the port’s switchport settings. Both showed VLAN 20. The router and Windows PC ports stayed on VLAN 1. Testing traffic between VLANs requires a live endpoint on the new port.
+
+[Read the Day 5 journal and switch output](journal/day-05.md)
 
 ## ✅ Day 4 — Cisco log investigation and Windows connectivity
 
@@ -27,12 +33,13 @@ I used the MacBook's current UTC time to set the switch clock manually, then ver
 
 [Read the complete Day 4 journal and view the evidence](journal/day-04.md)
 
-## Previous milestones
+## Lab journal
 
 - [Day 1 — Console access and baseline checks](journal/day-01.md)
 - [Day 2 — Switch stack, port, and VLAN inspection](journal/day-02.md)
 - [Day 3 — Router-to-switch connectivity and interface diagnostics](journal/day-03.md)
 - [Day 4 — Cisco log timestamps and Windows ping tests](journal/day-04.md)
+- [Day 5 — VLAN 20 and access-port setup](journal/day-05.md)
 
 ## 🗓️ The next milestones
 
@@ -42,9 +49,9 @@ I used the MacBook's current UTC time to set the switch clock manually, then ver
 | 2 | Inspect the Catalyst switch stack, port status, and VLANs | ✅ Completed |
 | 3 | Verify the router-to-switch link with CDP and interface diagnostics | ✅ Completed |
 | 4 | Correct switch timestamps and verify isolated LAN connectivity with Windows | ✅ Completed |
-| 5 | Compare router and switch logging; plan NTP and centralized collection | ⬜ Next |
+| 5 | Create VLAN 20 and verify the access-port assignment | ✅ Completed |
 | 6 | Test isolated IP connectivity | Windows checks completed in the Day 4 follow-up. MacBook Ethernet test pending. |
-| 7–11 | Build a syslog collector and SIEM; generate and investigate test events | ⬜ Planned |
+| 7–11 | Compare router and switch logging, plan NTP, and build a syslog collector and SIEM to investigate test events | ⬜ Planned |
 | 12–14 | Build Windows Server/Active Directory and inspect security events | ⬜ Planned |
 | 15 | Publish a documented incident investigation and lab walkthrough | ⬜ Planned |
 
